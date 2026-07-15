@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YN WIGGA | Официальный сайт</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #080A16;
+            --bg-2: #0D1024;
+            --panel: #111433;
+            --panel-2: #151938;
+            --line: #2B2F5C;
+            --line-soft: #1D2148;
+            --text: #EDEFFC;
+            --text-dim: #8D91BE;
+            --cyan: #5FE3D6;
+            --gold: #F2C14E;
+            --glass-bg: rgba(17, 20, 51, 0.5);
+            --glass-border: rgba(95, 227, 214, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+        @keyframes drift {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-40px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- КОСМИЧЕСКИЙ ФОН --- */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        #starfield .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #ffffff;
+            animation: twinkle ease-in-out infinite, drift linear infinite;
+        }
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0), #ffffff 80%);
+            pointer-events: none;
+        }
+        .comet {
+            height: 3px;
+            background: linear-gradient(90deg, rgba(199,125,242,0), #C77DF2 55%, #5FE3D6 90%);
+            filter: drop-shadow(0 0 3px rgba(95, 227, 214, 0.6));
+        }
+
+        /* --- HERO СЕКЦИЯ (ИДЕАЛЬНАЯ СИММЕТРИЯ) --- */
+        #hero {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr; 
+            align-items: center;
+            justify-items: center;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        /* ОБЕ НАДПИСИ ИМЕЮТ ОДИНАКОВУЮ ШИРИНУ */
+        .side-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.12);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+            text-shadow: 0 0 60px rgba(95, 227, 214, 0.3);
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            white-space: nowrap;
+            width: 280px; /* ОДИНАКОВАЯ ШИРИНА ДЛЯ ОБЕИХ */
+        }
+        
+        .side-text:hover {
+            color: rgba(255, 255, 255, 0.25);
+            text-shadow: 0 0 80px rgba(95, 227, 214, 0.5);
+        }
+
+        /* YN прижат к фото (вправо) */
+        .side-text.left {
+            text-align: right;
+            padding-right: 40px; /* Одинаковый отступ от фото */
+        }
+
+        /* WIGGA прижат к фото (влево) */
+        .side-text.right {
+            text-align: left;
+            padding-left: 40px; /* Одинаковый отступ от фото */
+        }
+
+        .hero-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+            width: 100%;
+            max-width: 520px;
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 24px;
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.8));
+        }
+
+        .hero-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 36px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-cta-btn:hover {
+            background: rgba(95, 227, 214, 0.15);
+            box-shadow: 0 0 30px rgba(95, 227, 214, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 20%, var(--bg) 90%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- РЕЛИЗЫ --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            padding: 40px 24px 120px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--gold);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin: 0 0 48px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line-soft);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(242, 193, 78, 0.8);
+        }
+
+        .releases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .release-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .release-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan);
+            box-shadow: 0 20px 60px rgba(95, 227, 214, 0.15), 0 0 80px rgba(95, 227, 214, 0.05);
+            background: rgba(21, 25, 56, 0.8);
+        }
+
+        .release-cover {
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+        .release-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .release-card:hover .release-cover img {
+            transform: scale(1.05);
+        }
+
+        .release-info-card {
+            padding: 24px;
+            text-align: center;
+        }
+        .release-artist {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .release-title-card {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .btn-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--line);
+            padding: 12px 24px;
+            text-decoration: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-card:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: rgba(95, 227, 214, 0.08);
+            box-shadow: 0 0 25px rgba(95, 227, 214, 0.2);
+        }
+
+        /* --- ФУТЕР С ИКОНКАМИ --- */
+        footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 24px;
+            border-top: 1px solid var(--line-soft);
+            background: rgba(8, 10, 22, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1px solid var(--line-soft);
+            background: rgba(255,255,255,0.02);
+            transition: all 0.3s ease;
+        }
+
+        .socials a svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-dim);
+            transition: fill 0.3s ease;
+        }
+
+        .socials a:hover {
+            border-color: var(--cyan);
+            background: rgba(95, 227, 214, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .socials a:hover svg {
+            fill: var(--cyan);
+        }
+
+        .booking {
+            color: var(--text-dim);
+            font-size: 12px;
+            font-family: 'IBM Plex Mono', monospace;
+            margin-bottom: 8px;
+        }
+        .booking a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px solid var(--cyan);
+            transition: color 0.3s;
+        }
+        .booking a:hover { color: var(--cyan); }
+        
+        .copyright {
+            margin-top: 32px;
+            font-size: 11px;
+            color: var(--text-dim);
+            font-family: 'IBM Plex Mono', monospace;
+            letter-spacing: 0.08em;
+            opacity: 0.6;
+        }
+
+        /* --- АДАПТИВ (МОБИЛЬНЫЕ) --- */
+        @media (max-width: 900px) {
+            .releases-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .side-text {
+                font-size: 3.5rem;
+                text-align: center !important;
+                padding: 0 !important;
+                width: auto; /* На мобильном убираем фиксированную ширину */
+            }
+            .side-text.left { order: 1; }
+            .hero-center { order: 2; max-width: 320px; margin: 10px 0; }
+            .side-text.right { order: 3; }
+            
+            .releases-grid { grid-template-columns: 1fr; gap: 24px; max-width: 400px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+    <div id="starfield"></div>
+    <div class="vignette"></div>
+
+    <section id="hero">
+        <div class="hero-layout">
+            <!-- YN СЛЕВА -->
+            <div class="side-text left">YN</div>
+            
+            <!-- ФОТО И КНОПКА ПО ЦЕНТРУ -->
+            <div class="hero-center">
+                <img src="https://i.postimg.cc/25dgm0qj/IMG-6483.jpg" alt="YN WIGGA" class="hero-image">
+                <a href="#releases" class="hero-cta-btn">Последние релизы</a>
+            </div>
+            
+            <!-- WIGGA СПРАВА -->
+            <div class="side-text right">WIGGA</div>
+        </div>
+    </section>
+
+    <main class="content-wrapper" id="releases">
+        <div class="section-title">Последние релизы</div>
+
+        <div class="releases-grid">
+            <!-- РЕЛИЗ 1 -->
+            <div class="release-card">
+                <div class="release-cover">
+                    <img src="https://i.postimg.cc/Y90PBMYP/5326053154543573911.jpg" alt="Не Полюбил Любить">
+                </div>
+                <div class="release-info-card">
+                    <div class="release-artist">YN WIGGA</div>
+                    <div class="release-title-card">Не Полюбил Любить</div>
+                    <a href="https://planet-music.band.link/ne_polubil_lubit" target="_blank" class="btn-card">Слушать</a>
+                </div>
+            </div>
+
+            <!-- РЕЛИЗ 2 -->
+            <div class="release-card">
+                <div class="release-cover">
+                    <img src="https://i.postimg.cc/3r4KgHz8/5305675961380575363.jpg" alt="Акацуки">
+                </div>
+                <div class="release-info-card">
+                    <div class="release-artist">YN WIGGA</div>
+                    <div class="release-title-card">Акацуки</div>
+                    <a href="https://planet-music.band.link/yn_wigga_akatsuki" target="_blank" class="btn-card">Слушать</a>
+                </div>
+            </div>
+
+            <!-- РЕЛИЗ 3 -->
+            <div class="release-card">
+                <div class="release-cover">
+                    <img src="https://i.postimg.cc/RZ1ycPvj/5474619002479905990.jpg" alt="Не Люблю Любить">
+                </div>
+                <div class="release-info-card">
+                    <div class="release-artist">YN WIGGA</div>
+                    <div class="release-title-card">Не Люблю Любить</div>
+                    <a href="https://band.link/Y4WtS" target="_blank" class="btn-card">Слушать</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="socials">
+            <!-- Telegram -->
+            <a href="https://t.me/ynwigga1" target="_blank" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+            </a>
+            
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/wiggayn_pm" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@ynwigga01?_t=8rOdehK2Fpx&_r=1" target="_blank" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="booking">
+            Букинг и сотрудничество:<br>
+            <a href="mailto:info.planetmusic.global@gmail.com">info.planetmusic.global@gmail.com</a>
+        </div>
+        <div class="copyright">© 2026 YN WIGGA · PLANET MUSIC</div>
+    </footer>
+
+    <script>
+        // Генерация звезд
+        (function(){
+            const field = document.getElementById('starfield');
+            const layers = [
+                { depth: 0.03, count: 50, size: [0.5, 1.5] },
+                { depth: 0.07, count: 30, size: [1.0, 2.5] },
+                { depth: 0.13, count: 15, size: [2.0, 3.5] }
+            ];
+            
+            const layerEls = layers.map(cfg => {
+                const layer = document.createElement('div');
+                layer.style.position = 'absolute';
+                layer.style.inset = '0';
+                field.appendChild(layer);
+                
+                for(let i = 0; i < cfg.count; i++){
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    const size = (cfg.size[0] + Math.random() * (cfg.size[1] - cfg.size[0])).toFixed(1);
+                    star.style.width = size + 'px';
+                    star.style.height = size + 'px';
+                    star.style.top = (Math.random() * 100) + '%';
+                    star.style.left = (Math.random() * 100) + '%';
+                    star.style.opacity = 0.1 + Math.random() * 0.9;
+                    star.style.animationDuration = (2 + Math.random() * 4).toFixed(1) + 's, ' + (60 + Math.random() * 40).toFixed(0) + 's';
+                    star.style.animationDelay = (Math.random() * 5).toFixed(1) + 's, 0s';
+                    layer.appendChild(star);
+                }
+                return layer;
+            });
+
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY;
+                layerEls.forEach(l => {
+                    l.style.transform = `translateY(${-y * parseFloat(l.dataset.depth)}px)`;
+                });
+            }, { passive: true });
+        })();
+
+        // Падающие звезды и кометы
+        (function(){
+            const field = document.getElementById('starfield');
+            function spawn(){
+                const isComet = Math.random() < 0.3;
+                const el = document.createElement('div');
+                el.className = isComet ? 'shooting-star comet' : 'shooting-star';
+                el.style.top = (10 + Math.random() * 60) + '%';
+                el.style.left = (Math.random() * 80) + '%';
+                el.style.width = (isComet ? (120 + Math.random() * 80) : (60 + Math.random() * 60)) + 'px';
+                field.appendChild(el);
+                
+                const angle = -30 + Math.random() * 60;
+                const distance = isComet ? (600 + Math.random() * 400) : (400 + Math.random() * 300);
+                const duration = isComet ? (2500 + Math.random() * 1500) : (1000 + Math.random() * 800);
+                
+                el.animate([
+                    { transform: `rotate(${angle}deg) translateX(0)`, opacity: 0 },
+                    { transform: `rotate(${angle}deg) translateX(0)`, opacity: 1, offset: 0.1 },
+                    { transform: `rotate(${angle}deg) translateX(${distance}px)`, opacity: 1, offset: 0.7 },
+                    { transform: `rotate(${angle}deg) translateX(${distance}px)`, opacity: 0 }
+                ], { duration, easing: 'linear' }).onfinish = () => el.remove();
+            }
+            function schedule(){
+                setTimeout(() => { spawn(); schedule(); }, 4000 + Math.random() * 6000);
+            }
+            schedule();
+        })();
+    </script>
+</body>
+</html>
